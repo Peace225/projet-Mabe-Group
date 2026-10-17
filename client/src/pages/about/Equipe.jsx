@@ -6,16 +6,65 @@ export default function Equipe() {
   }, []);
 
   const leadership = [
-    { id: 1, name: "Mlle. Excellencia MABEKONDIASSON", role: "Directrice Générale", description: "Visionnaire stratégique, elle pilote l'expansion et l'excellence opérationnelle du Groupe MABE.", image: "/images/hero.jpeg", socials: { linkedin: "#", facebook: "#", twitter: "#" } },
-    { id: 2, name: "[Nom du DAF]", role: "Directeur Financier", description: "Garant de la solidité et de la transparence financière de nos investissements.", image: "/images/daf.jpg", socials: { linkedin: "#", facebook: "#" } },
-    { id: 3, name: "[Nom Dir. Marketing]", role: "Directeur Marketing", description: "Expert en stratégies d'influence et branding, il redéfinit l'image du Groupe.", image: "/images/marketing.jpg", socials: { linkedin: "#", facebook: "#", instagram: "#" } },
-    { id: 4, name: "[Nom Dir. Industriel]", role: "Directeur Industriel", description: "Ingénieur de formation, il optimise nos chaînes de valeur et solutions durables.", image: "/images/industriel.jpg", socials: { linkedin: "#" } },
-    { id: 5, name: "[Nom Dir. Commerce]", role: "Directeur Commerce", description: "Spécialiste du retail haut de gamme, il développe nos réseaux de distribution.", image: "/images/commerce.jpg", socials: { linkedin: "#", facebook: "#" } },
-    { id: 6, name: "[Nom RP]", role: "Relations Publiques", description: "Voix du Groupe MABE, elle gère nos relations avec les institutions et partenaires.", image: "/images/pr.jpg", socials: { linkedin: "#", facebook: "#", twitter: "#" } }
+    { 
+      id: 1, 
+      name: "Mlle. Excellencia MABEKONDIASSON", 
+      role: "Directrice Générale", 
+      description: "Visionnaire stratégique, elle pilote l'expansion et l'excellence opérationnelle du Groupe MABE.", 
+      image: "/images/hero.jpeg", 
+      socials: { linkedin: "#", facebook: "#", twitter: "#" } 
+    },
+    { 
+      id: 2, 
+      name: "Christian-Joël MANDABA", 
+      role: "Directeur Administratif & Financier", 
+      description: "Garant de la solidité et de la transparence financière de nos investissements.", 
+      image: "https://images.unsplash.com/photo-1531384441138-2736e62e0919?auto=format&fit=crop&q=80&w=800", 
+      socials: { linkedin: "#", facebook: "#" } 
+    },
+    { 
+      id: 3, 
+      name: "Cédric-Olivier BEMBA", 
+      role: "Directeur Marketing", 
+      description: "Expert en stratégies d'influence et branding, il redéfinit l'image du Groupe.", 
+      image: "https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?auto=format&fit=crop&q=80&w=800", 
+      socials: { linkedin: "#", facebook: "#", instagram: "#" } 
+    },
+    { 
+      id: 4, 
+      name: "Stéphane-Landry KOZONGUI", 
+      role: "Directeur Industriel", 
+      description: "Ingénieur de formation, il optimise nos chaînes de valeur et solutions durables.", 
+      image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=800", 
+      socials: { linkedin: "#" } 
+    },
+    { 
+      id: 5, 
+      name: "Franck-Emmanuel YAKOMA", 
+      role: "Directeur Commerce", 
+      description: "Spécialiste du retail haut de gamme, il développe nos réseaux de distribution.", 
+      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800", 
+      socials: { linkedin: "#", facebook: "#" } 
+    },
+    { 
+      id: 6, 
+      name: "Grâce-Emmanuelle NDOTIZO", 
+      role: "Relations Publiques", 
+      description: "Voix du Groupe MABE, elle gère nos relations avec les institutions et partenaires.", 
+      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800", 
+      socials: { linkedin: "#", facebook: "#", twitter: "#" } 
+    }
   ];
 
   const consultants = [
-    { id: 7, name: "Brad Serguei KOKOLIKO", role: "Consultant Innovation Tech", description: "Expert en architecture digitale, il conçoit les écosystèmes web de demain.", image: "/images/brad.jpg", socials: { linkedin: "#", facebook: "#", twitter: "#" } }
+    { 
+      id: 7, 
+      name: "Brad Serguei KOKOLIKO", 
+      role: "Consultant Innovation Tech", 
+      description: "Expert en architecture digitale, il conçoit les écosystèmes web de demain.", 
+      image: "/images/brad.jpg", 
+      socials: { linkedin: "#", facebook: "#", twitter: "#" } 
+    }
   ];
 
   const renderIcon = (platform) => {
@@ -30,11 +79,23 @@ export default function Equipe() {
   };
 
   const renderCard = (member) => (
-    <div key={member.id} className="bg-white p-6 border border-[#1A1A1A]/5 shadow-sm hover:border-[#C9A227]/30 transition-all duration-300">
-      <img src={member.image} alt={member.name} className="w-full h-56 object-cover mb-6 grayscale hover:grayscale-0 transition-all duration-500" />
-      <h3 className="text-lg font-bold uppercase tracking-tight">{member.name}</h3>
-      <p className="text-[#C9A227] text-[9px] uppercase tracking-widest font-bold mb-4">{member.role}</p>
-      <p className="text-gray-500 text-xs leading-relaxed mb-6 h-16">{member.description}</p>
+    <div key={member.id} className="bg-white p-6 border border-[#1A1A1A]/5 shadow-sm hover:border-[#C9A227]/30 transition-all duration-300 flex flex-col justify-between">
+      <div>
+        <div className="w-full h-64 overflow-hidden mb-6 bg-gray-100">
+          <img 
+            src={member.image} 
+            alt={member.name} 
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800";
+            }}
+            className="w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-500 hover:scale-105" 
+          />
+        </div>
+        <h3 className="text-lg font-bold uppercase tracking-tight leading-snug">{member.name}</h3>
+        <p className="text-[#C9A227] text-[9px] uppercase tracking-widest font-bold mt-1 mb-4">{member.role}</p>
+        <p className="text-gray-500 text-xs leading-relaxed mb-6">{member.description}</p>
+      </div>
       <div className="flex gap-4 border-t border-[#1A1A1A]/5 pt-4">
         {Object.entries(member.socials).map(([platform, url]) => (
           <a key={platform} href={url} className="text-[#1A1A1A]/30 hover:text-[#C9A227] transition-colors">{renderIcon(platform)}</a>
